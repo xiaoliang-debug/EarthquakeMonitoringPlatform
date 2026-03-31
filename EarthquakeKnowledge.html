@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>宁夏地震知识 | 地震类型与特征</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="EarthquakeKnowledge.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-waveform"></i>
+            <span>宁夏地震监测 · 智慧防灾</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="EarthquakeKnowledge.html" class="active">地震知识</a></li>
+            <li><a href="EarthquakePreparednessTips.html">防震建议</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1>宁夏地震活动与地震知识</h1>
+        <p>了解地震成因、震级分类与灾害特征，科学认知地震风险</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="disaster-grid" id="disasterGrid">
+        <!-- 地震知识卡片会由 JS 动态生成 -->
+    </div>
+    
+    <div class="info-section">
+        <h2><i class="fas fa-chart-line"></i> 宁夏地震活动概况</h2>
+        <p>宁夏地处青藏高原东北缘，是地震活动较为强烈的地区之一。历史上曾发生多次破坏性地震，其中1920年海原8.5级地震是中国有记录以来最大的地震之一。目前，宁夏已建成覆盖全区的地震监测台网，可实现地震快速定位和预警信息发布。</p>
+        <div class="stats-brief">
+            <div class="stat-item">
+                <span class="stat-num">8.5</span>
+                <span>历史最大震级</span>
+                <small>(1920年海原地震)</small>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">50+</span>
+                <span>地震监测台站</span>
+                <small>覆盖全区</small>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">30秒</span>
+                <span>预警响应时间</span>
+                <small>破坏性地震预警</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-waveform"></i>
+                <div>宁夏地震监测 · 智慧防灾平台</div>
+            </div>
+            <div class="footer-links">
+                <a href="#">关于我们</a>
+                <a href="#">地震数据</a>
+                <a href="#">联系我们</a>
+            </div>
+        </div>
+        <div class="copyright">© 2025 宁夏回族自治区地震局 | 科普宣传</div>
+    </div>
+</footer>
+
+<script src="EarthquakeKnowledge.js"></script>
+</body>
+</html>

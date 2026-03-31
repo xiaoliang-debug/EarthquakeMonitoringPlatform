@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f5f9fc;
+    color: #1e2a3e;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* 导航栏 */
+.navbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(200, 212, 220, 0.4);
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: #2c5f5c;
+}
+.logo i {
+    font-size: 1.8rem;
+    color: #3a7b76;
+}
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+.nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #2c3e44;
+    transition: 0.2s;
+    font-size: 1rem;
+    padding-bottom: 4px;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: #2c7a6e;
+    border-bottom: 2px solid #2c7a6e;
+}
+
+/* 页面头部 */
+.page-header {
+    background: linear-gradient(135deg, #eef5f1 0%, #dde9e6 100%);
+    padding: 60px 0;
+    text-align: center;
+}
+.page-header h1 {
+    font-size: 2.8rem;
+    color: #1e4a46;
+    margin-bottom: 16px;
+}
+.page-header p {
+    font-size: 1.2rem;
+    color: #2d4a52;
+}
+
+/* 地震知识卡片网格 */
+.disaster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin: 60px 0;
+}
+.disaster-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.disaster-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+}
+.card-header {
+    background: linear-gradient(135deg, #2c7a6e, #3a9b8c);
+    padding: 30px;
+    text-align: center;
+}
+.card-header i {
+    font-size: 3.5rem;
+    color: white;
+}
+.card-header h3 {
+    color: white;
+    font-size: 1.8rem;
+    margin-top: 12px;
+}
+.card-content {
+    padding: 24px;
+}
+.card-content p {
+    color: #415f5a;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+.feature-list {
+    list-style: none;
+    margin-top: 16px;
+}
+.feature-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eef2f0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.feature-list li i {
+    color: #2c7a6e;
+    width: 24px;
+}
+
+/* 信息区域 */
+.info-section {
+    background: white;
+    border-radius: 32px;
+    padding: 40px;
+    margin: 40px 0 60px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+.info-section h2 {
+    font-size: 1.8rem;
+    color: #1f4d47;
+    margin-bottom: 20px;
+}
+.info-section p {
+    color: #5a7a73;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+.stats-brief {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    text-align: center;
+}
+.stat-item {
+    flex: 1;
+}
+.stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2c7a6e;
+    display: block;
+    margin-bottom: 8px;
+}
+.stat-item small {
+    display: block;
+    font-size: 0.75rem;
+    color: #8aa9a2;
+    margin-top: 4px;
+}
+
+/* 页脚 */
+footer {
+    background: #1e2f2c;
+    color: #cddfdb;
+    padding: 48px 0 32px;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.footer-logo i {
+    font-size: 2rem;
+    color: #8fcbc1;
+    margin-bottom: 12px;
+}
+.footer-links a {
+    color: #bdd9d2;
+    text-decoration: none;
+    margin-right: 28px;
+}
+.footer-links a:hover {
+    color: white;
+}
+.copyright {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 0.85rem;
+    border-top: 1px solid #2d4943;
+    padding-top: 28px;
+}
+
+@media (max-width: 800px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    .container {
+        padding: 0 24px;
+    }
+}

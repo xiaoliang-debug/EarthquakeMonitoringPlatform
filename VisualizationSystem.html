@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宁夏智能地震监测与损伤评估系统</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <link rel="stylesheet" href="VisualizationSystem.css">
+</head>
+<body>
+    <header>
+        <h1>宁夏智能地震监测与结构损伤评估平台</h1>
+    </header>
+    <main>
+        <div class="side-panel">
+            <div class="glass-card">
+                <div class="card-title" style="color:var(--primary);">
+                    📡 震源与场地参数计算
+                </div>
+                <h2 id="city-name" style="margin:5px 0 10px;">请选择地震台站</h2>
+                <div class="data-grid">
+                    <div class="data-item"><div class="label">测定震级 (M)</div><div class="val" id="v-mag">--</div></div>
+                    <div class="data-item"><div class="label">震源深度 (km)</div><div class="val" id="v-depth">--</div></div>
+                    <div class="data-item"><div class="label">场地波速 (Vs30)</div><div class="val" id="v-vs30">--</div></div>
+                    <div class="data-item"><div class="label">震中距 (km)</div><div class="val" id="v-dist">--</div></div>
+                </div>
+            </div>
+            <div class="glass-card" style="flex:1;">
+                <div class="card-title" style="color:var(--primary);">
+                    🏗️ RF 建筑损伤指数预估
+                </div>
+                <div class="risk-value" id="risk-num">--</div>
+                <div class="risk-label">指数 > 60 存在严重结构倒塌风险</div>
+                <div class="chart-container" id="wave-chart"></div>
+            </div>
+        </div>
+
+        <div class="map-wrapper">
+            <div id="map"></div>
+            <div class="info-tip">
+                💡 点击标记点查看详细数据
+            </div>
+            <div class="legend">
+                <div class="legend-title">地震风险等级</div>
+                <div class="legend-item"><div class="legend-color red"></div><span>震级 > 6.0 (高风险)</span></div>
+                <div class="legend-item"><div class="legend-color yellow"></div><span>震级 4.5-6.0 (中风险)</span></div>
+                <div class="legend-item"><div class="legend-color green"></div><span>震级 3.0-4.5 (低风险)</span></div>
+                <div class="legend-item"><div class="legend-color blue"></div><span>震级 < 3.0 (微震)</span></div>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <div class="glass-card">
+                <div class="card-title" style="color:var(--danger);">
+                    🌍 区域构造与历史极值
+                </div>
+                <div class="data-grid">
+                    <div class="data-item danger"><div class="label">主控活动断裂带</div><div class="val" id="v-fault" style="font-size: 13px;">--</div></div>
+                    <div class="data-item danger"><div class="label">历史最大震级</div><div class="val" id="v-his-mag">--</div></div>
+                    <div class="data-item danger"><div class="label">基本设防烈度</div><div class="val" id="v-intensity">--</div></div>
+                    <div class="data-item danger"><div class="label">设计基本加速度</div><div class="val" id="v-pga">--</div></div>
+                </div>
+            </div>
+            <div class="glass-card" style="flex:1;">
+                <div class="card-title" style="color:var(--warning);">
+                    📊 局地微震活跃度 (M>1.0)
+                </div>
+                <div class="label" style="margin-top:5px;">过去7天该断裂带周边微小地震频次统计</div>
+                <div class="chart-container" id="seismic-chart"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="VisualizationSystem.js"></script>
+</body>
+</html>

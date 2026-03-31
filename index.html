@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>宁夏地震监测与防灾系统 | 智慧预警 安全宁夏</title>
+    <!-- 引入 Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 引入 Leaflet 地图库 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <!-- 引入首页样式 -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-waveform"></i>
+            <span>宁夏地震监测 · 智慧防灾</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">首页</a></li>
+            <li><a href="EarthquakeKnowledge.html">地震知识</a></li>
+            <li><a href="EarthquakePreparednessTips.html">防震建议</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero 主视觉 -->
+<section id="home">
+    <div class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>宁夏地震监测预警<br>智能防震减灾系统</h1>
+                <p>实时地震监测 + AI损伤评估 | 为宁夏提供地震预警、震害评估与防震减灾一体化解决方案。</p>
+                <div class="hero-buttons">
+                    <a href="EarthquakeKnowledge.html" class="hero-btn primary">地震知识库 <i class="fas fa-arrow-right"></i></a>
+                    <a href="EarthquakePreparednessTips.html" class="hero-btn secondary">防震避险指南 <i class="fas fa-shield-alt"></i></a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="overlay-text">
+                    <i class="fas fa-map-marked-alt"></i> 宁夏 · 地震活动监测区
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- 实时监测模块 -->
+    <div id="monitor">
+        <div class="monitor-section">
+            <div class="monitor-header">
+                <h2><i class="fas fa-satellite-dish"></i> 宁夏地震实时监测数据</h2>
+                <div class="live-badge"><i class="fas fa-circle" style="font-size: 0.7rem; margin-right: 6px;"></i> 实时动态</div>
+            </div>
+            <div class="stats-grid" id="monitorStats">
+                <div class="stat-card">
+                    <div class="stat-number" id="currentMag">--</div>
+                    <div>当前最大震级 (M)</div>
+                    <small>宁夏及周边地区</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="weeklyCount">--</div>
+                    <div>本周地震次数</div>
+                    <small>M ≥ 1.0</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeFault">--</div>
+                    <div>活跃断裂带</div>
+                    <small>当前监测区域</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="riskLevel">--</div>
+                    <div>综合地震风险指数</div>
+                    <small>基于历史数据评估</small>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 28px;">
+                <button class="refresh-btn" id="refreshDataBtn"><i class="fas fa-sync-alt"></i> 刷新监测数据</button>
+            </div>
+            <div class="monitor-note">
+                <i class="fas fa-info-circle"></i> 数据来源于宁夏地震台网实时监测系统，动态模拟展示。
+            </div>
+        </div>
+    </div>
+
+    <!-- 宁夏地震监测指挥系统宣传模块 - 超链接已替换 -->
+    <div class="remote-sensing-banner">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h2><i class="fas fa-waveform"></i> 宁夏智能地震监测与损伤评估系统</h2>
+                <p>地震预警 + AI损伤评估 + 应急指挥 | 构建智能地震灾害防治体系</p>
+                <div class="banner-features">
+                    <span><i class="fas fa-check-circle"></i> 实时地震定位</span>
+                    <span><i class="fas fa-check-circle"></i> 震害快速评估</span>
+                    <span><i class="fas fa-check-circle"></i> 应急指挥调度</span>
+                    <span><i class="fas fa-check-circle"></i> AI损伤预测</span>
+                    <span><i class="fas fa-check-circle"></i> 地震波包络线分析</span>
+                </div>
+            </div>
+            <a href="VisualizationSystem.html" target="_blank" class="map-link">
+                <div class="map-container">
+                    <img src="https://raw.githubusercontent.com/xiaoliang-debug/GeologicalProspectingSystem/main/map-preview.png" 
+                         alt="宁夏智能地震监测与损伤评估系统"
+                         onerror="this.onerror=null; this.src='https://picsum.photos/id/104/600/400?grayscale'; this.alt='宁夏地形地貌示意';">
+                    <div class="map-overlay">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>点击进入宁夏智能地震监测与损伤评估系统</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 快速入口卡片 -->
+    <div class="quick-links">
+        <div class="quick-card" onclick="location.href='EarthquakeKnowledge.html'">
+            <i class="fas fa-book-open"></i>
+            <h3>地震知识科普</h3>
+            <p>了解地震成因、震级分类与灾害特征</p>
+            <span class="quick-link">了解更多 →</span>
+        </div>
+        <div class="quick-card" onclick="location.href='EarthquakePreparednessTips.html'">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>防震避险指南</h3>
+            <p>掌握科学的防震知识与应急避险措施</p>
+            <span class="quick-link">了解更多 →</span>
+        </div>
+    </div>
+</div>
+
+<!-- 底部footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-waveform"></i>
+                <div style="font-weight: 500; margin-top: 10px;">宁夏地震监测 · 智慧防灾平台</div>
+                <div style="font-size: 0.8rem; margin-top: 8px;">科学防震，共筑平安宁夏</div>
+            </div>
+            <div class="footer-links">
+                <a href="#">关于我们</a>
+                <a href="#">地震数据</a>
+                <a href="#">预警发布</a>
+                <a href="#">联系我们</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 宁夏回族自治区地震局 | 本系统为地震监测与科普宣传，数据仅为模拟参考。
+        </div>
+    </div>
+</footer>
+
+<!-- 引入 Leaflet 地图库 -->
+<script src="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<!-- 引入首页脚本 -->
+<script src="index.js"></script>
+</body>
+</html>
